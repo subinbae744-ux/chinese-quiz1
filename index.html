@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>중국어 성조 & 한자 암기 마스터</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+              950: '#052e16',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+            chinese: ['Noto Sans SC', 'STHeiti', 'Microsoft YaHei', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Custom 3D Card Flip styling */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    
+    /* Smooth transition overrides */
+    .view-transition {
+      transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+    
+    /* Active bottom nav state */
+    .active-nav-link {
+      color: #22c55e !important;
+    }
+
+    /* Pinyin syllable styling */
+    .tone-1 { color: #f43f5e; } /* Rose/Red */
+    .tone-2 { color: #f59e0b; } /* Amber/Orange */
+    .tone-3 { color: #3b82f6; } /* Blue */
+    .tone-4 { color: #10b981; } /* Emerald/Green */
+    .tone-5 { color: #94a3b8; } /* Slate (neutral tone) */
+
+    /* Customized slider and UI highlights */
+    .progress-bar-glow {
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex items-center justify-center p-0 md:p-4">
+
+  <!-- Mobile Screen Container -->
+  <div class="w-full max-w-md min-h-screen md:min-h-[850px] md:h-[850px] bg-slate-50 dark:bg-slate-950 flex flex-col relative shadow-2xl md:rounded-3xl border border-transparent md:border-slate-200/80 dark:md:border-slate-800/80 overflow-hidden transition-all duration-300">
+    
+    <!-- Phone Status Bar Simulation (Visible on Desktop only) -->
+    <div class="hidden md:flex justify-between items-center px-6 py-2 bg-slate-100 dark:bg-slate-900 text-xs text-slate-500 select-none border-b border-gray-200/50 dark:border-slate-800/50">
+      <span class="font-medium">Antigravity HSK</span>
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-battery-three-quarters"></i>
+        <span id="simulator-time">19:25</span>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="sticky top-0 bg-white/80 dark:bg-slate-900/85 backdrop-blur-md px-4 py-3 flex justify-between items-center z-40 border-b border-slate-100 dark:border-slate-800/50 select-none">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+          <span class="font-chinese font-bold text-lg">中</span>
+        </div>
+        <span class="font-bold text-base tracking-tight text-slate-800 dark:text-slate-100">성조 & 한자 마스터</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-xl text-slate-500 hover:text-emerald-500 dark:text-slate-400 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors" onclick="toggleTheme()">
+          <i class="fas fa-moon text-lg dark:hidden"></i>
+          <i class="fas fa-sun text-lg hidden dark:block"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- App View Container (Scrollable Area) -->
+    <main class="flex-1 overflow-y-auto px-4 py-6 pb-20 relative select-none">
+      
+      <!-- ================= HOME VIEW ================= -->
+      <section id="home-view" class="view-transition space-y-6">
+        <!-- Welcome banner -->
+        <div class="bg-gradient-to-tr from-emerald-500 to-teal-600 rounded-2xl p-5 text-white shadow-lg shadow-emerald-500/10 relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 opacity-10">
+            <i class="fas fa-graduation-cap text-9xl"></i>
+          </div>
+          <h1 class="text-xl font-bold mb-1">중국어 성조 암기가 어려우신가요?</h1>
+          <p class="text-xs text-emerald-100 leading-relaxed mb-4">시각적인 플래시 카드와 흥미진진한 10초 스피드 성조 퀴즈를 통해 HSK 단어를 완벽하게 마스터하세요!</p>
+          <div class="flex space-x-2">
+            <button onclick="navigateTo('flashcard-view')" class="px-4 py-2 bg-white text-emerald-600 hover:bg-emerald-50 rounded-xl text-xs font-bold transition-all shadow-md active:scale-95">시작하기</button>
+          </div>
+        </div>
+
+        <!-- Dashboard / Learning Stats -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <h2 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">나의 학습 리포트</h2>
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Stat 1 -->
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 flex flex-col justify-between">
+              <span class="text-xs text-slate-400 dark:text-slate-500">전체 등록 단어</span>
+              <span id="stat-total-words" class="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-1">20</span>
+            </div>
+            <!-- Stat 2 -->
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 flex flex-col justify-between">
+              <span class="text-xs text-slate-400 dark:text-slate-500">성조 퀴즈 최고 점수</span>
+              <span id="stat-high-score" class="text-2xl font-bold text-emerald-500 mt-1">0점</span>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="space-y-2 pt-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-500 dark:text-slate-400">학습 진척도 (알아요 기준)</span>
+              <span id="stat-progress-percent" class="text-emerald-500">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="stat-progress-bar" class="h-full bg-emerald-500 transition-all duration-500 w-0"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span id="stat-learned-count">알아요 0개</span>
+              <span id="stat-unlearned-count">미학습/몰라요 20개</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu / Navigation Buttons -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">학습 모드 선택</h2>
+          <!-- Flashcards Button -->
+          <button onclick="navigateTo('flashcard-view')" class="w-full flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-[0.99] group text-left">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500 flex items-center justify-center text-xl shadow-sm">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 dark:text-slate-100">단어장 학습 (Flashcards)</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">3D 회전 카드와 발음 듣기로 암기</p>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right text-slate-300 dark:text-slate-700 group-hover:text-emerald-500 transition-colors"></i>
+          </button>
+
+          <!-- Quiz Button -->
+          <button onclick="navigateTo('quiz-view')" class="w-full flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-[0.99] group text-left">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/30 text-amber-500 flex items-center justify-center text-xl shadow-sm">
+                <i class="fas fa-fire"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 dark:text-slate-100">성조 퀴즈 도전 (Quiz Mode)</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">10초 시간제한 스피드 4지선다 테스트</p>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right text-slate-300 dark:text-slate-700 group-hover:text-emerald-500 transition-colors"></i>
+          </button>
+
+          <!-- Manage Words Button -->
+          <button onclick="navigateTo('manager-view')" class="w-full flex items-center justify-between p-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-[0.99] group text-left">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-500 flex items-center justify-center text-xl shadow-sm">
+                <i class="fas fa-list-check"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 dark:text-slate-100">단어 관리 & 추가</h3>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">나만의 단어 추가, 편집 및 삭제</p>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right text-slate-300 dark:text-slate-700 group-hover:text-emerald-500 transition-colors"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= FLASHCARD VIEW ================= -->
+      <section id="flashcard-view" class="view-transition space-y-4 hidden">
+        <!-- Toolbar & Filter -->
+        <div class="flex items-center justify-between bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+          <label class="flex items-center space-x-2 cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <input type="checkbox" id="filter-dontknow" class="rounded text-emerald-500 focus:ring-emerald-500 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 w-4 h-4" onchange="toggleFilterDontKnow()">
+            <span>⚠️ '몰라요' 단어만 보기</span>
+          </label>
+          <span id="flashcard-count" class="text-xs font-bold text-slate-400">1 / 20</span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="flashcard-progress-bar" class="h-full bg-emerald-500 transition-all duration-300 w-0"></div>
+        </div>
+
+        <!-- 3D Card Area -->
+        <div class="perspective-1000 w-full aspect-[5/4] max-w-sm mx-auto my-6">
+          <div id="flashcard" class="relative w-full h-full transform-style-3d transition-transform duration-500 cursor-pointer shadow-md rounded-2xl" onclick="flipCard()">
+            <!-- Front Face -->
+            <div class="absolute inset-0 w-full h-full backface-hidden bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between items-center shadow-lg">
+              <div class="w-full flex justify-between items-center text-slate-300 dark:text-slate-700">
+                <span class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">앞면</span>
+                <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-emerald-500 transition-colors" onclick="event.stopPropagation(); speakCurrentWord();">
+                  <i class="fas fa-volume-up text-lg"></i>
+                </button>
+              </div>
+              <div class="flex flex-col items-center">
+                <h2 id="card-hanzi-front" class="text-6xl font-bold font-chinese tracking-wide text-slate-800 dark:text-slate-100 select-none"></h2>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-6 animate-pulse"><i class="fas fa-hand-pointer mr-1"></i> 카드를 탭하여 뒤집기</p>
+              </div>
+              <div class="h-8"></div>
+            </div>
+            <!-- Back Face -->
+            <div class="absolute inset-0 w-full h-full backface-hidden bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between items-center rotate-y-180 shadow-lg">
+              <div class="w-full flex justify-between items-center text-slate-300 dark:text-slate-700">
+                <span class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">뒷면</span>
+                <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-emerald-500 transition-colors" onclick="event.stopPropagation(); speakCurrentWord();">
+                  <i class="fas fa-volume-up text-lg"></i>
+                </button>
+              </div>
+              <div class="flex flex-col items-center text-center">
+                <h3 id="card-hanzi-back" class="text-3xl font-bold text-slate-400 dark:text-slate-500 font-chinese"></h3>
+                <!-- Pinyin with color coded tones -->
+                <p id="card-pinyin" class="text-4xl font-bold mt-3 tracking-wider font-sans"></p>
+                <p id="card-meaning" class="text-xl text-slate-700 dark:text-slate-300 mt-4 font-semibold"></p>
+              </div>
+              <div id="card-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation & Actions -->
+        <div class="space-y-4">
+          <!-- Learning Status Actions -->
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="markCardStatus('dontknow')" class="py-3.5 bg-rose-500 hover:bg-rose-600 text-white rounded-2xl font-bold transition-all shadow-md active:scale-95 flex items-center justify-center space-x-2">
+              <i class="fas fa-times-circle text-lg"></i>
+              <span>몰라요 (Red)</span>
+            </button>
+            <button onclick="markCardStatus('know')" class="py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold transition-all shadow-md active:scale-95 flex items-center justify-center space-x-2">
+              <i class="fas fa-check-circle text-lg"></i>
+              <span>알아요 (Green)</span>
+            </button>
+          </div>
+
+          <!-- Browser controls -->
+          <div class="flex justify-between items-center px-4">
+            <button onclick="prevCard()" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-emerald-500 rounded-xl transition-all active:scale-95 text-slate-600 dark:text-slate-400">
+              <i class="fas fa-arrow-left"></i> 이전 단어
+            </button>
+            <button onclick="nextCard()" class="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-emerald-500 rounded-xl transition-all active:scale-95 text-slate-600 dark:text-slate-400">
+              다음 단어 <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ VIEW ================= -->
+      <section id="quiz-view" class="view-transition space-y-4 hidden">
+        <!-- Quiz HUD -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex justify-between items-center">
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-bold text-slate-400 uppercase">진행</span>
+            <span id="quiz-progress-num" class="text-sm font-bold text-slate-700 dark:text-slate-300">Q. 1 / 10</span>
+          </div>
+          
+          <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-1.5 text-amber-500">
+              <i class="fas fa-award text-base"></i>
+              <span id="quiz-hud-score" class="text-sm font-bold">0점</span>
+            </div>
+            <!-- Quit Button -->
+            <button onclick="quitQuizConfirm()" class="text-xs font-bold text-rose-500 bg-rose-50 dark:bg-rose-950/20 px-2.5 py-1 rounded-lg hover:bg-rose-100 transition-colors">
+              포기
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer bar container -->
+        <div class="relative w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quiz-timer-bar" class="h-full bg-emerald-500 transition-all duration-[50ms] w-full progress-bar-glow"></div>
+        </div>
+
+        <!-- Question Display Card -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center shadow-md relative min-h-[180px]">
+          <button class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-all" onclick="speakCurrentQuizWord()">
+            <i class="fas fa-volume-up text-lg"></i>
+          </button>
+          <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-2">다음 한자의 올바른 성조(병음)는?</span>
+          <h2 id="quiz-hanzi" class="text-6xl font-bold font-chinese tracking-wide text-slate-800 dark:text-slate-100"></h2>
+          <span id="quiz-meaning-hint" class="text-xs text-slate-400 dark:text-slate-500 mt-2 font-medium">뜻: </span>
+        </div>
+
+        <!-- 4-choice options layout -->
+        <div class="grid grid-cols-2 gap-3 pt-2" id="quiz-options-container">
+          <!-- Dynamically filled with buttons -->
+        </div>
+
+        <!-- Feedbacks -->
+        <div id="quiz-feedback-box" class="h-10 flex items-center justify-center text-sm font-bold">
+          <!-- Text feedback shown briefly -->
+        </div>
+      </section>
+
+      <!-- ================= RESULT VIEW ================= -->
+      <section id="result-view" class="view-transition space-y-6 hidden">
+        <!-- Visual Score Card -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-6 shadow-md text-center flex flex-col items-center">
+          <h2 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">테스트 결과</h2>
+          
+          <!-- SVG Gauge Ring -->
+          <div class="relative w-36 h-36 flex items-center justify-center mb-4">
+            <svg class="w-full h-full transform -rotate-90">
+              <circle cx="72" cy="72" r="62" stroke-width="8" stroke="currentColor" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+              <circle cx="72" cy="72" r="62" stroke-width="10" stroke="currentColor" class="text-emerald-500" fill="transparent"
+                stroke-dasharray="390" id="result-svg-circle" style="stroke-dashoffset: 390; transition: stroke-dashoffset 1s ease-in-out;" />
+            </svg>
+            <div class="absolute flex flex-col items-center">
+              <span id="result-grade" class="text-3xl font-extrabold text-slate-800 dark:text-slate-100">A+</span>
+              <span id="result-score" class="text-sm font-bold text-emerald-500 mt-0.5">80점</span>
+            </div>
+          </div>
+
+          <p id="result-comment" class="text-sm text-slate-600 dark:text-slate-300 font-medium px-4 leading-relaxed"></p>
+          
+          <div class="w-full grid grid-cols-2 gap-4 mt-6">
+            <button onclick="navigateTo('quiz-view')" class="py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold transition-all shadow-md active:scale-95 flex items-center justify-center space-x-2 text-sm">
+              <i class="fas fa-redo"></i>
+              <span>다시 도전</span>
+            </button>
+            <button onclick="navigateTo('home-view')" class="py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 rounded-xl font-bold transition-all active:scale-95 flex items-center justify-center space-x-2 text-sm">
+              <i class="fas fa-home"></i>
+              <span>홈으로</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Incorrect Word Note -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-rose-500 uppercase tracking-wider flex items-center space-x-2">
+            <i class="fas fa-book-open"></i>
+            <span>오답 노트 (틀린 단어 리스트)</span>
+          </h3>
+          <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 max-h-72 overflow-y-auto" id="incorrect-words-list">
+            <!-- Dynamically populated with list of incorrect words -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORD MANAGER VIEW ================= -->
+      <section id="manager-view" class="view-transition space-y-6 hidden">
+        <!-- Add Word Card -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+          <h2 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">단어 추가하기</h2>
+          <form id="add-word-form" onsubmit="handleAddWord(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">한자 (Hanzi)</label>
+              <input type="text" id="input-hanzi" placeholder="예: 苹果" required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:text-slate-100">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">병음 (Pinyin) - <span class="text-emerald-500">성조 표기 필수, 띄어쓰기로 분리</span></label>
+              <input type="text" id="input-pinyin" placeholder="예: píng guǒ" required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:text-slate-100">
+              <span class="text-[10px] text-slate-400 dark:text-slate-500 mt-1 block">※ 각 글자의 병음은 띄어쓰기로 구분해 주셔야 성조 색상이 완벽하게 매핑됩니다.</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">한국어 뜻 (Meaning)</label>
+              <input type="text" id="input-meaning" placeholder="예: 사과" required class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:text-slate-100">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold transition-all shadow-md active:scale-95 flex items-center justify-center space-x-2 text-sm">
+              <i class="fas fa-plus"></i>
+              <span>단어장에 추가</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Word List Control Buttons -->
+        <div class="flex space-x-3">
+          <button onclick="resetToDefaultWords()" class="flex-1 py-2 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 rounded-xl text-xs font-semibold transition-all active:scale-95 flex items-center justify-center space-x-2">
+            <i class="fas fa-rotate-left"></i>
+            <span>기본 단어장으로 초기화</span>
+          </button>
+        </div>
+
+        <!-- Custom/Total Word List -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">단어 목록 (<span id="manager-words-count">0</span>)</h3>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 max-h-[350px] overflow-y-auto" id="manager-words-list">
+            <!-- Dynamically populated with list of words -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="absolute bottom-0 inset-x-0 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800/80 py-2.5 px-6 flex justify-around items-center text-[10px] text-slate-400 dark:text-slate-500 z-30 select-none shadow-lg">
+      <button onclick="navigateTo('home-view')" class="nav-item flex flex-col items-center space-y-1 transition-colors hover:text-emerald-500 active-nav-link" data-view="home-view">
+        <i class="fas fa-home text-lg"></i>
+        <span class="font-medium">홈</span>
+      </button>
+      <button onclick="navigateTo('flashcard-view')" class="nav-item flex flex-col items-center space-y-1 transition-colors hover:text-emerald-500" data-view="flashcard-view">
+        <i class="fas fa-book-open text-lg"></i>
+        <span class="font-medium">단어장</span>
+      </button>
+      <button onclick="navigateTo('quiz-view')" class="nav-item flex flex-col items-center space-y-1 transition-colors hover:text-emerald-500" data-view="quiz-view">
+        <i class="fas fa-fire text-lg"></i>
+        <span class="font-medium">퀴즈</span>
+      </button>
+      <button onclick="navigateTo('manager-view')" class="nav-item flex flex-col items-center space-y-1 transition-colors hover:text-emerald-500" data-view="manager-view">
+        <i class="fas fa-list-check text-lg"></i>
+        <span class="font-medium">단어관리</span>
+      </button>
+    </nav>
+
+    <!-- Quit Quiz Confirmation Modal -->
+    <div id="quit-quiz-modal" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center px-6 hidden">
+      <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-xl max-w-xs w-full text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/20 text-rose-500 flex items-center justify-center text-xl mx-auto shadow-sm">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-800 dark:text-slate-100 text-lg">퀴즈를 그만둘까요?</h3>
+          <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">지금 종료하시면 진행 중인 퀴즈의 점수와 기록은 저장되지 않습니다.</p>
+        </div>
+        <div class="flex space-x-3">
+          <button onclick="closeQuitModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">
+            계속 진행
+          </button>
+          <button onclick="confirmQuitQuiz()" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-bold transition-all shadow-md">
+            그만두기
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ================= MOCK DATA (DEFAULT 20 HSK WORDS) =================
+    const DEFAULT_VOCAB = [
+      { id: 1, hanzi: "学习", pinyin: "xué xí", meaning: "공부하다" },
+      { id: 2, hanzi: "汉语", pinyin: "hàn yǔ", meaning: "중국어" },
+      { id: 3, hanzi: "谢谢", pinyin: "xiè xie", meaning: "고맙다" },
+      { id: 4, hanzi: "再见", pinyin: "zài jiàn", meaning: "헤어지다 (작별 인사)" },
+      { id: 5, hanzi: "苹果", pinyin: "píng guǒ", meaning: "사과" },
+      { id: 6, hanzi: "电脑", pinyin: "diàn nǎo", meaning: "컴퓨터" },
+      { id: 7, hanzi: "老师", pinyin: "lǎo shī", meaning: "선생님" },
+      { id: 8, hanzi: "学生", pinyin: "xué sheng", meaning: "학생" },
+      { id: 9, hanzi: "朋友", pinyin: "péng you", meaning: "친구" },
+      { id: 10, hanzi: "喜欢", pinyin: "xǐ huan", meaning: "좋아하다" },
+      { id: 11, hanzi: "咖啡", pinyin: "kā fēi", meaning: "커피" },
+      { id: 12, hanzi: "电影", pinyin: "diàn yǐng", meaning: "영화" },
+      { id: 13, hanzi: "飞机", pinyin: "fēi jī", meaning: "비행기" },
+      { id: 14, hanzi: "睡觉", pinyin: "shuì jiào", meaning: "잠자다" },
+      { id: 15, hanzi: "吃饭", pinyin: "chī fàn", meaning: "밥을 먹다" },
+      { id: 16, hanzi: "漂亮", pinyin: "piào liang", meaning: "예쁘다" },
+      { id: 17, hanzi: "说话", pinyin: "shuō huà", meaning: "말하다" },
+      { id: 18, hanzi: "准备", pinyin: "zhǔn bèi", meaning: "준비하다" },
+      { id: 19, hanzi: "运动", pinyin: "yùn dòng", meaning: "운동하다" },
+      { id: 20, hanzi: "音乐", pinyin: "yīn yuè", meaning: "음악" }
+    ];
+
+    // Pinyin Tone Mappings
+    const charToToneInfo = {
+      'ā': { base: 'a', tone: 1 }, 'á': { base: 'a', tone: 2 }, 'ǎ': { base: 'a', tone: 3 }, 'à': { base: 'a', tone: 4 },
+      'ē': { base: 'e', tone: 1 }, 'é': { base: 'e', tone: 2 }, 'ě': { base: 'e', tone: 3 }, 'è': { base: 'e', tone: 4 },
+      'ī': { base: 'i', tone: 1 }, 'í': { base: 'i', tone: 2 }, 'ǐ': { base: 'i', tone: 3 }, 'ì': { base: 'i', tone: 4 },
+      'ō': { base: 'o', tone: 1 }, 'ó': { base: 'o', tone: 2 }, 'ǒ': { base: 'o', tone: 3 }, 'ò': { base: 'o', tone: 4 },
+      'ū': { base: 'u', tone: 1 }, 'ú': { base: 'u', tone: 2 }, 'ǔ': { base: 'u', tone: 3 }, 'ù': { base: 'u', tone: 4 },
+      'ǖ': { base: 'ü', tone: 1 }, 'ǘ': { base: 'ü', tone: 2 }, 'ǚ': { base: 'ü', tone: 3 }, 'ǜ': { base: 'ü', tone: 4 },
+    };
+
+    const toneMatrix = {
+      'a': ['ā', 'á', 'ǎ', 'à', 'a'],
+      'e': ['ē', 'é', 'ě', 'è', 'e'],
+      'i': ['ī', 'í', 'ǐ', 'ì', 'i'],
+      'o': ['ō', 'ó', 'ǒ', 'ò', 'o'],
+      'u': ['ū', 'ú', 'ǔ', 'ù', 'u'],
+      'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ', 'ü']
+    };
+
+    // ================= APPLICATION STATE =================
+    let vocabList = [];
+    let learnedStatus = {}; // { wordId: 'know' | 'dontknow' }
+    let stats = {
+      highScore: 0,
+      quizCount: 0
+    };
+
+    // View States
+    let currentView = 'home-view';
+    
+    // Flashcard variables
+    let currentFlashcards = [];
+    let currentFlashcardIndex = 0;
+    let isFilterDontKnowActive = false;
+
+    // Quiz variables
+    let currentQuizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let incorrectWordsInSession = [];
+    let timerInterval = null;
+    let quizTimeLeft = 10000; // 10 seconds in milliseconds
+    let quizTimeStart = null;
+    let quizStateActive = false;
+
+    // Web Audio Synthesizer
+    let audioCtx = null;
+
+    // Initialize simulated clock
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      const timeStr = hours + ':' + minutes;
+      const clockEl = document.getElementById('simulator-time');
+      if (clockEl) clockEl.textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ================= INITIALIZATION =================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalStorage();
+      updateHomeStats();
+      // Set initial dark theme
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    });
+
+    // Audio context initialization on first user interaction
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBeep(type) {
+      initAudioContext();
+      if (!audioCtx) return;
+      
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          // Double clean high beeps
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.08);
+          
+          setTimeout(() => {
+            const osc2 = audioCtx.createOscillator();
+            const gain2 = audioCtx.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioCtx.destination);
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(880.00, audioCtx.currentTime); // A5
+            gain2.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            osc2.start();
+            osc2.stop(audioCtx.currentTime + 0.12);
+          }, 80);
+        } else if (type === 'incorrect') {
+          // Low buzzing sound
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(180.00, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        } else if (type === 'click') {
+          // Very soft interface tap
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1000.00, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.03);
+        }
+      } catch (e) {
+        console.warn("Audio Context failed: ", e);
+      }
+    }
+
+    // Load state from local storage
+    function loadLocalStorage() {
+      // Load vocabulary list
+      const storedVocab = localStorage.getItem('vocabList');
+      if (storedVocab) {
+        vocabList = JSON.parse(storedVocab);
+      } else {
+        vocabList = [...DEFAULT_VOCAB];
+        localStorage.setItem('vocabList', JSON.stringify(vocabList));
+      }
+
+      // Load learning status
+      const storedStatus = localStorage.getItem('learnedStatus');
+      if (storedStatus) {
+        learnedStatus = JSON.parse(storedStatus);
+      } else {
+        learnedStatus = {};
+        localStorage.setItem('learnedStatus', JSON.stringify(learnedStatus));
+      }
+
+      // Load statistics
+      const storedHighScore = localStorage.getItem('highScore');
+      if (storedHighScore) {
+        stats.highScore = parseInt(storedHighScore, 10);
+      }
+      const storedQuizCount = localStorage.getItem('quizCount');
+      if (storedQuizCount) {
+        stats.quizCount = parseInt(storedQuizCount, 10);
+      }
+    }
+
+    // Save states to local storage
+    function saveVocabList() {
+      localStorage.setItem('vocabList', JSON.stringify(vocabList));
+    }
+
+    // Save status
+    function saveLearnedStatus() {
+      localStorage.setItem('learnedStatus', JSON.stringify(learnedStatus));
+    }
+
+    function saveStats() {
+      localStorage.setItem('highScore', stats.highScore);
+      localStorage.setItem('quizCount', stats.quizCount);
+    }
+
+    // Theme Switcher
+    function toggleTheme() {
+      playBeep('click');
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    // Router View Switcher
+    function navigateTo(viewId) {
+      if (viewId === 'quiz-view' && quizStateActive) {
+        return; // quiz is running, cannot escape direct nav unless confirmation is pressed
+      }
+
+      playBeep('click');
+
+      // Setup view transitions
+      const prevEl = document.getElementById(currentView);
+      const targetEl = document.getElementById(viewId);
+      
+      prevEl.classList.add('hidden', 'opacity-0');
+      targetEl.classList.remove('hidden');
+      setTimeout(() => {
+        targetEl.classList.remove('opacity-0');
+      }, 50);
+
+      currentView = viewId;
+
+      // Update Nav Active class
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => {
+        if (item.getAttribute('data-view') === viewId) {
+          item.classList.add('active-nav-link');
+        } else {
+          item.classList.remove('active-nav-link');
+        }
+      });
+
+      // Special controller triggers
+      if (viewId === 'home-view') {
+        updateHomeStats();
+        document.getElementById('bottom-nav').classList.remove('hidden');
+      } else if (viewId === 'flashcard-view') {
+        initFlashcards();
+        document.getElementById('bottom-nav').classList.remove('hidden');
+      } else if (viewId === 'quiz-view') {
+        // Hide bottom nav during active quiz
+        document.getElementById('bottom-nav').classList.add('hidden');
+        initQuiz();
+      } else if (viewId === 'manager-view') {
+        renderManagerWords();
+        document.getElementById('bottom-nav').classList.remove('hidden');
+      } else if (viewId === 'result-view') {
+        document.getElementById('bottom-nav').classList.remove('hidden');
+      }
+    }
+
+    // ================= TTS SPEAK SYNTHESIZER =================
+    function speakChineseText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // Cancel currently playing
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        
+        // Find optimal Chinese voice
+        const voices = window.speechSynthesis.getVoices();
+        const voice = voices.find(v => v.lang.includes('zh') || v.lang.includes('ZH'));
+        if (voice) {
+          utterance.voice = voice;
+        }
+        window.speechSynthesis.speak(utterance);
+      } else {
+        console.warn("TTS Speech Synthesis not supported in this browser.");
+      }
+    }
+
+    // Pinyin parser for dynamic tone color formatting
+    function getSyllableTone(syllable) {
+      if (/[āēīōūǖ]/.test(syllable)) return 1;
+      if (/[áéíóúǘ]/.test(syllable)) return 2;
+      if (/[ǎěǐǒǔǚ]/.test(syllable)) return 3;
+      if (/[àèìòùǜ]/.test(syllable)) return 4;
+      return 5; // Neutral
+    }
+
+    function getFormattedPinyin(pinyinStr) {
+      if (!pinyinStr) return '';
+      const syllables = pinyinStr.split(' ');
+      return syllables.map(s => {
+        const tone = getSyllableTone(s);
+        return `<span class="tone-${tone} font-semibold">${s}</span>`;
+      }).join(' ');
+    }
+
+    // Dynamic distractor generation based on replacing vowel tones
+    function generateDynamicDistractors(pinyin) {
+      let toneChars = [];
+      for (let i = 0; i < pinyin.length; i++) {
+        const char = pinyin[i];
+        if (charToToneInfo[char]) {
+          toneChars.push({ index: i, char: char, base: charToToneInfo[char].base, tone: charToToneInfo[char].tone });
+        }
+      }
+
+      // If no accent is present, search plain vowels
+      if (toneChars.length === 0) {
+        const plainVowels = ['a', 'e', 'i', 'o', 'u', 'ü'];
+        for (let i = 0; i < pinyin.length; i++) {
+          const char = pinyin[i];
+          if (plainVowels.includes(char)) {
+            toneChars.push({ index: i, char: char, base: char, tone: 5 });
+          }
+        }
+      }
+
+      if (toneChars.length === 0) {
+        // Fallback distractors
+        return [pinyin + ' A', pinyin + ' B', pinyin + ' C'];
+      }
+
+      const distractors = new Set();
+      let loops = 0;
+      
+      // Try generating combinations with randomized tones
+      while (distractors.size < 3 && loops < 100) {
+        loops++;
+        let pArray = pinyin.split('');
+        toneChars.forEach(info => {
+          // Select randomly tone 1 to 4
+          const randToneIndex = Math.floor(Math.random() * 4);
+          pArray[info.index] = toneMatrix[info.base][randToneIndex];
+        });
+        const candidate = pArray.join('');
+        if (candidate !== pinyin) {
+          distractors.add(candidate);
+        }
+      }
+
+      // If combinations couldn't reach 3, generate manually
+      let backupIndex = 1;
+      while (distractors.size < 3) {
+        distractors.add(pinyin + ` (성조 ${backupIndex++})`);
+      }
+
+      return Array.from(distractors);
+    }
+
+    // Helper: Array shuffler
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Helper: Get random subset of array elements
+    function getRandomSubset(arr, n) {
+      const shuffled = shuffleArray(arr);
+      return shuffled.slice(0, Math.min(n, arr.length));
+    }
+
+    // ================= HOME CONTROLLER =================
+    function updateHomeStats() {
+      const totalWords = vocabList.length;
+      document.getElementById('stat-total-words').textContent = totalWords;
+      document.getElementById('stat-high-score').textContent = stats.highScore + '점';
+
+      // Count learned
+      let learnedCount = 0;
+      vocabList.forEach(w => {
+        if (learnedStatus[w.id] === 'know') {
+          learnedCount++;
+        }
+      });
+
+      const unlearnedCount = Math.max(0, totalWords - learnedCount);
+      const progressPercent = totalWords > 0 ? Math.round((learnedCount / totalWords) * 100) : 0;
+
+      document.getElementById('stat-progress-percent').textContent = progressPercent + '%';
+      document.getElementById('stat-progress-bar').style.width = progressPercent + '%';
+      document.getElementById('stat-learned-count').textContent = `알아요 ${learnedCount}개`;
+      document.getElementById('stat-unlearned-count').textContent = `미학습/몰라요 ${unlearnedCount}개`;
+    }
+
+    // ================= FLASHCARD CONTROLLER =================
+    function initFlashcards() {
+      // Clear flip state
+      const card = document.getElementById('flashcard');
+      card.classList.remove('rotate-y-180');
+
+      // Filter logic
+      if (isFilterDontKnowActive) {
+        currentFlashcards = vocabList.filter(w => learnedStatus[w.id] === 'dontknow');
+      } else {
+        currentFlashcards = [...vocabList];
+      }
+
+      currentFlashcardIndex = 0;
+      renderFlashcard();
+    }
+
+    function toggleFilterDontKnow() {
+      playBeep('click');
+      isFilterDontKnowActive = document.getElementById('filter-dontknow').checked;
+      initFlashcards();
+    }
+
+    function renderFlashcard() {
+      const countEl = document.getElementById('flashcard-count');
+      const progressBar = document.getElementById('flashcard-progress-bar');
+      const card = document.getElementById('flashcard');
+      
+      // Reset flip back to front
+      card.classList.remove('rotate-y-180');
+
+      if (currentFlashcards.length === 0) {
+        document.getElementById('card-hanzi-front').textContent = "끝!";
+        document.getElementById('card-hanzi-front').className = "text-4xl font-bold text-slate-400 font-sans mt-8";
+        document.getElementById('card-hanzi-back').textContent = "끝!";
+        document.getElementById('card-pinyin').innerHTML = "";
+        document.getElementById('card-meaning').textContent = isFilterDontKnowActive ? "몰라요로 분류된 단어가 없습니다." : "단어가 없습니다.";
+        document.getElementById('card-status-badge').textContent = "";
+        countEl.textContent = "0 / 0";
+        progressBar.style.width = "0%";
+        return;
+      }
+
+      // Safeguard index
+      if (currentFlashcardIndex >= currentFlashcards.length) {
+        currentFlashcardIndex = currentFlashcards.length - 1;
+      }
+      if (currentFlashcardIndex < 0) {
+        currentFlashcardIndex = 0;
+      }
+
+      const word = currentFlashcards[currentFlashcardIndex];
+      
+      // Update DOM
+      document.getElementById('card-hanzi-front').textContent = word.hanzi;
+      document.getElementById('card-hanzi-front').className = "text-6xl font-bold font-chinese tracking-wide text-slate-800 dark:text-slate-100 select-none";
+      document.getElementById('card-hanzi-back').textContent = word.hanzi;
+      document.getElementById('card-meaning').textContent = word.meaning;
+      document.getElementById('card-pinyin').innerHTML = getFormattedPinyin(word.pinyin);
+
+      // Status badge mapping
+      const status = learnedStatus[word.id];
+      const badge = document.getElementById('card-status-badge');
+      if (status === 'know') {
+        badge.textContent = "알아요";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400";
+      } else if (status === 'dontknow') {
+        badge.textContent = "몰라요";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400";
+      } else {
+        badge.textContent = "미학습";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400";
+      }
+
+      countEl.textContent = `${currentFlashcardIndex + 1} / ${currentFlashcards.length}`;
+      progressBar.style.width = `${((currentFlashcardIndex + 1) / currentFlashcards.length) * 100}%`;
+    }
+
+    function flipCard() {
+      playBeep('click');
+      const card = document.getElementById('flashcard');
+      card.classList.toggle('rotate-y-180');
+    }
+
+    // Speak word
+    function speakCurrentWord() {
+      if (currentFlashcards.length === 0) return;
+      const word = currentFlashcards[currentFlashcardIndex];
+      speakChineseText(word.hanzi);
+    }
+
+    function markCardStatus(status) {
+      if (currentFlashcards.length === 0) return;
+      
+      const word = currentFlashcards[currentFlashcardIndex];
+      learnedStatus[word.id] = status;
+      saveLearnedStatus();
+      playBeep('click');
+
+      // Auto flip back to front after brief moment, then slide next
+      const card = document.getElementById('flashcard');
+      if (card.classList.contains('rotate-y-180')) {
+        card.classList.remove('rotate-y-180');
+        setTimeout(() => {
+          advanceNextCard();
+        }, 200);
+      } else {
+        advanceNextCard();
+      }
+    }
+
+    function advanceNextCard() {
+      if (isFilterDontKnowActive) {
+        // If we filter, marking as 'know' removes it from current session!
+        const word = currentFlashcards[currentFlashcardIndex];
+        
+        // Re-filter list
+        currentFlashcards = vocabList.filter(w => learnedStatus[w.id] === 'dontknow');
+        
+        if (currentFlashcards.length === 0) {
+          currentFlashcardIndex = 0;
+        } else if (currentFlashcardIndex >= currentFlashcards.length) {
+          currentFlashcardIndex = currentFlashcards.length - 1;
+        }
+      } else {
+        currentFlashcardIndex++;
+        if (currentFlashcardIndex >= currentFlashcards.length) {
+          currentFlashcardIndex = 0; // Wrap around
+        }
+      }
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (currentFlashcards.length === 0) return;
+      playBeep('click');
+      currentFlashcardIndex--;
+      if (currentFlashcardIndex < 0) {
+        currentFlashcardIndex = currentFlashcards.length - 1;
+      }
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      if (currentFlashcards.length === 0) return;
+      playBeep('click');
+      currentFlashcardIndex++;
+      if (currentFlashcardIndex >= currentFlashcards.length) {
+        currentFlashcardIndex = 0;
+      }
+      renderFlashcard();
+    }
+
+    // ================= QUIZ CONTROLLER =================
+    function initQuiz() {
+      // Safe check: do we have at least 4 words in the vocabulary bank?
+      if (vocabList.length < 4) {
+        alert("퀴즈를 풀기 위해 최소 4개 이상의 단어가 필요합니다. 단어관리 탭에서 단어를 등록해 주세요.");
+        navigateTo('manager-view');
+        return;
+      }
+
+      // Reset states
+      currentQuizQuestions = getRandomSubset(vocabList, 10);
+      currentQuizIndex = 0;
+      quizScore = 0;
+      incorrectWordsInSession = [];
+      quizStateActive = true;
+
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      if (currentQuizIndex >= currentQuizQuestions.length) {
+        endQuiz();
+        return;
+      }
+
+      // Reset feedback box
+      document.getElementById('quiz-feedback-box').innerHTML = "";
+
+      const word = currentQuizQuestions[currentQuizIndex];
+
+      // HUD Update
+      document.getElementById('quiz-progress-num').textContent = `Q. ${currentQuizIndex + 1} / ${currentQuizQuestions.length}`;
+      document.getElementById('quiz-hud-score').textContent = quizScore + '점';
+
+      // Load Hanzi and Meaning Hint
+      document.getElementById('quiz-hanzi').textContent = word.hanzi;
+      document.getElementById('quiz-meaning-hint').textContent = `뜻: ${word.meaning}`;
+
+      // Speak current word
+      speakChineseText(word.hanzi);
+
+      // Generate 4 pinyin options (1 correct, 3 incorrect)
+      const distractors = generateDynamicDistractors(word.pinyin);
+      const allChoices = [word.pinyin, ...distractors];
+      const shuffledChoices = shuffleArray(allChoices);
+
+      // Render options to DOM
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      shuffledChoices.forEach((pinyinChoice) => {
+        const btn = document.createElement('button');
+        btn.className = "quiz-opt-btn flex justify-center items-center py-4 px-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 rounded-2xl shadow-sm text-sm font-semibold transition-all hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 active:scale-95";
+        btn.innerHTML = pinyinChoice; // can format but text is fine
+        btn.onclick = () => handleAnswerClick(pinyinChoice, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Start Countdown
+      startQuizTimer();
+    }
+
+    function speakCurrentQuizWord() {
+      if (currentQuizIndex >= currentQuizQuestions.length) return;
+      const word = currentQuizQuestions[currentQuizIndex];
+      speakChineseText(word.hanzi);
+    }
+
+    function startQuizTimer() {
+      // Clear previous timer
+      clearInterval(timerInterval);
+
+      const timerBar = document.getElementById('quiz-timer-bar');
+      timerBar.style.width = '100%';
+      timerBar.className = "h-full bg-emerald-500 transition-all duration-[50ms] w-full progress-bar-glow";
+
+      quizTimeStart = Date.now();
+      
+      timerInterval = setInterval(() => {
+        const elapsed = Date.now() - quizTimeStart;
+        const remainingPercentage = Math.max(0, 100 - (elapsed / 10000) * 100);
+        timerBar.style.width = remainingPercentage + '%';
+
+        // Warning color transition
+        if (remainingPercentage < 35) {
+          timerBar.className = "h-full bg-rose-500 transition-all duration-[50ms] progress-bar-glow";
+        } else if (remainingPercentage < 60) {
+          timerBar.className = "h-full bg-amber-500 transition-all duration-[50ms] progress-bar-glow";
+        }
+
+        if (elapsed >= 10000) {
+          // Timeout reached
+          handleQuizTimeout();
+        }
+      }, 50);
+    }
+
+    function handleQuizTimeout() {
+      clearInterval(timerInterval);
+      playBeep('incorrect');
+
+      const word = currentQuizQuestions[currentQuizIndex];
+      
+      // Track as incorrect
+      incorrectWordsInSession.push(word);
+
+      // Disable buttons
+      disableQuizOptions();
+
+      // Show Feedback
+      const fbBox = document.getElementById('quiz-feedback-box');
+      fbBox.innerHTML = `<span class="text-rose-500"><i class="fas fa-times-circle mr-1"></i> 시간 초과! 정답은: <span class="font-bold">${word.pinyin}</span></span>`;
+
+      // Highlight the correct choice button
+      highlightCorrectChoice(word.pinyin);
+
+      // Advance next question
+      setTimeout(() => {
+        currentQuizIndex++;
+        loadQuizQuestion();
+      }, 2000);
+    }
+
+    function disableQuizOptions() {
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      btns.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'pointer-events-none');
+      });
+    }
+
+    function highlightCorrectChoice(correctPinyin) {
+      const btns = document.querySelectorAll('.quiz-opt-btn');
+      btns.forEach(btn => {
+        if (btn.textContent.trim() === correctPinyin.trim()) {
+          btn.classList.remove('opacity-50');
+          btn.className = "quiz-opt-btn flex justify-center items-center py-4 px-3 bg-emerald-500 border border-emerald-600 text-white rounded-2xl shadow-sm text-sm font-semibold transition-all pointer-events-none";
+          btn.innerHTML = `<i class="fas fa-check mr-2"></i> ${btn.innerHTML}`;
+        }
+      });
+    }
+
+    function handleAnswerClick(selectedPinyin, clickedBtn) {
+      clearInterval(timerInterval);
+      disableQuizOptions();
+
+      const word = currentQuizQuestions[currentQuizIndex];
+      const fbBox = document.getElementById('quiz-feedback-box');
+
+      if (selectedPinyin === word.pinyin) {
+        // Correct answer
+        playBeep('correct');
+        quizScore += 10;
+        document.getElementById('quiz-hud-score').textContent = quizScore + '점';
+
+        // Styling clicked button green
+        clickedBtn.classList.remove('opacity-50');
+        clickedBtn.className = "quiz-opt-btn flex justify-center items-center py-4 px-3 bg-emerald-500 border border-emerald-600 text-white rounded-2xl shadow-sm text-sm font-semibold transition-all pointer-events-none";
+        clickedBtn.innerHTML = `<i class="fas fa-check mr-2"></i> ${clickedBtn.innerHTML}`;
+        
+        fbBox.innerHTML = `<span class="text-emerald-500"><i class="fas fa-check-circle mr-1"></i> 정답입니다! +10점</span>`;
+      } else {
+        // Incorrect answer
+        playBeep('incorrect');
+        incorrectWordsInSession.push(word);
+
+        // Save status automatically to re-study
+        if (learnedStatus[word.id] !== 'know') {
+          learnedStatus[word.id] = 'dontknow';
+          saveLearnedStatus();
+        }
+
+        // Styling clicked button red
+        clickedBtn.classList.remove('opacity-50');
+        clickedBtn.className = "quiz-opt-btn flex justify-center items-center py-4 px-3 bg-rose-500 border border-rose-600 text-white rounded-2xl shadow-sm text-sm font-semibold transition-all pointer-events-none";
+        clickedBtn.innerHTML = `<i class="fas fa-times mr-2"></i> ${clickedBtn.innerHTML}`;
+
+        // Highlight correct button
+        highlightCorrectChoice(word.pinyin);
+
+        fbBox.innerHTML = `<span class="text-rose-500"><i class="fas fa-times-circle mr-1"></i> 오답! 정답은: <span class="font-bold">${word.pinyin}</span></span>`;
+      }
+
+      // Wait 1.5 seconds and load next
+      setTimeout(() => {
+        currentQuizIndex++;
+        loadQuizQuestion();
+      }, 1500);
+    }
+
+    function quitQuizConfirm() {
+      playBeep('click');
+      document.getElementById('quit-quiz-modal').classList.remove('hidden');
+    }
+
+    function closeQuitModal() {
+      playBeep('click');
+      document.getElementById('quit-quiz-modal').classList.add('hidden');
+    }
+
+    function confirmQuitQuiz() {
+      clearInterval(timerInterval);
+      quizStateActive = false;
+      document.getElementById('quit-quiz-modal').classList.add('hidden');
+      navigateTo('home-view');
+    }
+
+    // ================= RESULT CONTROLLER =================
+    function endQuiz() {
+      quizStateActive = false;
+      clearInterval(timerInterval);
+
+      // Increment quiz count
+      stats.quizCount++;
+      // Save high score
+      if (quizScore > stats.highScore) {
+        stats.highScore = quizScore;
+      }
+      saveStats();
+
+      // Show View
+      navigateTo('result-view');
+
+      // Update Gauge Ring
+      const maxScore = currentQuizQuestions.length * 10;
+      const progressPercent = maxScore > 0 ? (quizScore / maxScore) : 0;
+      // SVG circumference is roughly 390 (2 * pi * r -> 2 * 3.14 * 62 = 389.36)
+      const offset = 390 - (progressPercent * 390);
+      document.getElementById('result-svg-circle').style.strokeDashoffset = offset;
+
+      // Grade Logic
+      let grade = 'F';
+      let comment = '';
+      if (quizScore >= 100) {
+        grade = 'A+';
+        comment = '대단해요! 만점을 획득하셨습니다. 성조 마스터로 인정합니다! 🎉';
+      } else if (quizScore >= 80) {
+        grade = 'A';
+        comment = '훌륭한 성적입니다! 성조 공부에 아주 충실하셨군요. 조금만 더 파이팅! 👍';
+      } else if (quizScore >= 70) {
+        grade = 'B';
+        comment = '성조를 꽤 잘 기억하고 계시네요. 오답노트를 보고 복습하면 만점도 무리가 아닙니다.';
+      } else if (quizScore >= 60) {
+        grade = 'C';
+        comment = '합격 점수이지만 다소 헷갈리는 성조들이 보입니다. 힘내세요!';
+      } else {
+        grade = 'F';
+        comment = '조금 더 연습이 필요해요. 플래시 카드를 통해 3D 단어를 복습해 보세요!';
+      }
+
+      document.getElementById('result-grade').textContent = grade;
+      document.getElementById('result-score').textContent = quizScore + '점';
+      document.getElementById('result-comment').textContent = comment;
+
+      // Render Incorrect notes list
+      const incorrectList = document.getElementById('incorrect-words-list');
+      incorrectList.innerHTML = '';
+
+      if (incorrectWordsInSession.length === 0) {
+        incorrectList.innerHTML = `
+          <div class="text-center py-6 text-slate-400 dark:text-slate-500 font-medium">
+            <i class="fas fa-star text-amber-400 text-3xl mb-2 block"></i>
+            모든 퀴즈 정답! 틀린 단어가 없습니다.
+          </div>
+        `;
+      } else {
+        incorrectWordsInSession.forEach(w => {
+          const item = document.createElement('div');
+          item.className = "flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 rounded-xl";
+          item.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <span class="text-2xl font-bold font-chinese text-slate-800 dark:text-slate-100">${w.hanzi}</span>
+              <div>
+                <p class="text-xs font-semibold tracking-wide">${getFormattedPinyin(w.pinyin)}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">${w.meaning}</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button onclick="speakChineseText('${w.hanzi}')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 hover:text-emerald-500 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs">
+                <i class="fas fa-volume-up"></i>
+              </button>
+              <button onclick="markStatusFromIncorrectNote(${w.id})" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-500 shadow-sm flex items-center justify-center text-xs hover:bg-rose-100 transition-colors" title="재복습용 몰라요 체크">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          `;
+          incorrectList.appendChild(item);
+        });
+      }
+    }
+
+    function markStatusFromIncorrectNote(wordId) {
+      playBeep('click');
+      learnedStatus[wordId] = 'dontknow';
+      saveLearnedStatus();
+      alert("단어장에 '몰라요' 상태로 저장되었습니다. 플래시카드에서 모아서 학습해 보세요.");
+    }
+
+    // ================= WORD MANAGER CONTROLLER =================
+    function renderManagerWords() {
+      document.getElementById('manager-words-count').textContent = vocabList.length + '개';
+
+      const listContainer = document.getElementById('manager-words-list');
+      listContainer.innerHTML = '';
+
+      if (vocabList.length === 0) {
+        listContainer.innerHTML = `<div class="text-center py-6 text-slate-400 font-medium">등록된 단어가 없습니다.</div>`;
+        return;
+      }
+
+      vocabList.forEach(w => {
+        const item = document.createElement('div');
+        item.className = "flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 rounded-xl";
+        item.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="text-2xl font-bold font-chinese text-slate-800 dark:text-slate-100">${w.hanzi}</span>
+            <div>
+              <p class="text-xs font-semibold tracking-wide">${getFormattedPinyin(w.pinyin)}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">${w.meaning}</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-1">
+            <button onclick="speakChineseText('${w.hanzi}')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 hover:text-emerald-500 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs">
+              <i class="fas fa-volume-up"></i>
+            </button>
+            <button onclick="deleteWord(${w.id})" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/20 text-rose-500 shadow-sm flex items-center justify-center text-xs hover:bg-rose-100 transition-colors" title="삭제">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        listContainer.appendChild(item);
+      });
+    }
+
+    function handleAddWord(event) {
+      event.preventDefault();
+      
+      const hzInput = document.getElementById('input-hanzi');
+      const pyInput = document.getElementById('input-pinyin');
+      const mnInput = document.getElementById('input-meaning');
+
+      const hanzi = hzInput.value.trim();
+      const pinyin = pyInput.value.trim();
+      const meaning = mnInput.value.trim();
+
+      if (!hanzi || !pinyin || !meaning) {
+        alert("모든 필드를 채워주세요.");
+        return;
+      }
+
+      // Check if pinyin contains space separation (warn if no spaces)
+      if (hanzi.length > 1 && !pinyin.includes(' ')) {
+        const confirmResult = confirm("경고: 병음에 띄어쓰기가 없습니다! 두 글자 이상의 단어는 글자당 한 칸씩 띄어쓰기로 병음을 구분해 주셔야 각 글자의 성조 색상이 제대로 표시됩니다.\n\n그래도 저장하시겠습니까?");
+        if (!confirmResult) return;
+      }
+
+      // Create new word
+      const newId = Date.now();
+      const newWord = {
+        id: newId,
+        hanzi: hanzi,
+        pinyin: pinyin,
+        meaning: meaning
+      };
+
+      vocabList.push(newWord);
+      saveVocabList();
+      
+      // Default to "unlearned" by deleting key in learnedStatus if exists
+      delete learnedStatus[newId];
+      saveLearnedStatus();
+
+      playBeep('correct');
+
+      // Clear inputs
+      hzInput.value = '';
+      pyInput.value = '';
+      mnInput.value = '';
+
+      renderManagerWords();
+      updateHomeStats();
+      alert(`단어 "${hanzi}"가 정상 추가되었습니다!`);
+    }
+
+    function deleteWord(id) {
+      if (!confirm("이 단어를 단어장에서 정말 삭제하시겠습니까?")) return;
+
+      playBeep('click');
+      vocabList = vocabList.filter(w => w.id !== id);
+      saveVocabList();
+
+      delete learnedStatus[id];
+      saveLearnedStatus();
+
+      renderManagerWords();
+      updateHomeStats();
+    }
+
+    function resetToDefaultWords() {
+      if (!confirm("단어장을 모두 삭제하고 초기 HSK 필수 단어 20개로 되돌리시겠습니까?")) return;
+
+      playBeep('click');
+      vocabList = [...DEFAULT_VOCAB];
+      saveVocabList();
+
+      // Reset learning status completely
+      learnedStatus = {};
+      saveLearnedStatus();
+
+      renderManagerWords();
+      updateHomeStats();
+      alert("단어장이 기본 상태로 재설정되었습니다.");
+    }
+  </script>
+</body>
+</html>
